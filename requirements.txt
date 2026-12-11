@@ -1,0 +1,7 @@
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pillow>=10.0
+tqdm>=4.66
+google-genai>=0.3
+dashscope>=1.20

@@ -1,0 +1,21 @@
+# Safety policy: never commit printable 3D meshes or manufacturable assets
+*.stl
+*.obj
+*.glb
+*.gltf
+*.ply
+*.3mf
+*.fbx
+*.blend
+
+# Secrets & local environment
+.env
+*.key
+*.pem
+*token*
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
