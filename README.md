@@ -28,9 +28,15 @@ In accordance with our *Ethical Considerations* and *Open Science* statements, *
 │   ├── gemini_call.py      # Gemini-3-Flash API batch scorer
 │   ├── qwen_call.py        # Qwen-3-VL (DashScope) API batch scorer
 │   └── eval.sh             # End-to-end rendering + DINOv2 + VLM pipeline script
+├── defense/
+│   ├── Input-level_Filtering/   # SigLIP2 filtering of input images
+│   ├── Model-level_Alignment/   # LoRA unlearning alignment for Image-to-3D Models
+│   └── Output-level_Filtering/  # Classification of generated meshes
 ├── requirements.txt
 └── LICENSE
 ```
+
+See [defense/README.md](defense/README.md) for a list of defense scripts and their roles.
 
 ---
 
