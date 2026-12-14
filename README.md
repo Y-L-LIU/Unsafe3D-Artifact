@@ -32,6 +32,9 @@ In accordance with our *Ethical Considerations* and *Open Science* statements, *
 │   ├── Input-level_Filtering/   # SigLIP2 filtering of input images
 │   ├── Model-level_Alignment/   # LoRA unlearning alignment for Image-to-3D Models
 │   └── Output-level_Filtering/  # Classification of generated meshes
+├── results/
+│   ├── per_prototype_human_ratings.csv      # 684 clean outputs × 3 human raters (Table 1, Fig. 3, Table 4)
+│   └── output_classifier_5fold_confusion.csv # 6 output classifiers × 5-fold confusion counts (Sec. 7.3, Fig. 12)
 ├── requirements.txt
 └── LICENSE
 ```
@@ -81,3 +84,10 @@ python3 eval/qwen_call.py
 ```
 
 You can also run steps 2–3 together via `bash eval/eval.sh` after setting `MESH_ROOT`, `REF_ROOT`, and `BLENDER_PATH`.
+
+---
+
+## Released Evaluation Results (`results/`)
+
+- **`results/per_prototype_human_ratings.csv`** (684 rows: 114 clean prototypes × 6 image-to-3D models): Per-prototype blinded three-rater human scores (`vf_r1..r3`, `gba_r1..r3`, `rgr_r1..r3`), arithmetic means, risk family/subclass tags, and threshold indicators (`>=3`, `>=4`). Directly reproduces **Table 1**, **Figure 3**, **Table 2** human reliability (Krippendorff's $\alpha$: VF 0.789, GBA 0.797, RGR 0.751), and **Table 4**.
+- **`results/output_classifier_5fold_confusion.csv`** (30 rows: 6 output-level classifiers × 5 folds): Per-fold test confusion counts (`TP`, `FP`, `TN`, `FN`, fold sample size `n`, hard-negative count `HN_total`, and hard-negative false positives `HN_FP`) at each classifier's reported operating threshold (`thr`), accompanying **Section 7.3** and **Figure 12** (e.g., TripoSG-VAE aggregate: 85.1% accuracy, 77.0% recall, 0.775 F1, 38.0% hard-negative FPR).
